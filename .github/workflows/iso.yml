@@ -1,0 +1,14 @@
+name: Crear ISO
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v6
+      - run: unzip -q pyrolith-github.zip && bash pyrolith/ci/github.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          
